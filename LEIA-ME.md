@@ -14,3 +14,7 @@ As imagens do retrato e dos projectos estão incluídas em public/images. As fon
 Para editar os textos e ligações: src/routes/index.tsx. Estilo: src/styles.css. Retrato: src/components/particle-portrait.tsx.
 
 Comandos adicionais: npm test (testes) e npm run build (compilar).
+
+## Formulário de contacto
+
+Usa o FormSubmit (formsubmit.co). Depois de publicar o site, envia uma mensagem de teste, abre o email "Activate Form" que chega a neriomanuel03@outlook.com (vê também o spam) e clica no botão. Sem isso as mensagens não são entregues.

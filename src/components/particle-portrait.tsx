@@ -50,9 +50,10 @@ export function ParticlePortrait() {
       const scale = Math.min(box.width / width, box.height / height);
       mouse.targetX = (event.clientX - box.left - (box.width - width * scale) / 2) / scale;
       mouse.targetY = (event.clientY - box.top - (box.height - height * scale) / 2) / scale;
+      mouse.x = mouse.targetX; mouse.y = mouse.targetY; // resposta imediata, sem atraso
       mouse.active = true;
     };
-    const leave = () => { mouse.active = false; mouse.targetX = -1000; mouse.targetY = -1000; };
+    const leave = () => { mouse.active = false; };
     canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerleave', leave); canvas.addEventListener('pointercancel', leave);
     image.onload = () => {
       if (disposed) return;
@@ -72,6 +73,13 @@ export function ParticlePortrait() {
         dots.push({ x: x + (Math.random() - .5) * spread, y: y + (Math.random() - .5) * spread, homeX: x, homeY: y, vx: 0, vy: 0,
           glyph: glyphs[1 + Math.round(tone * (glyphs.length - 2))] ?? '.', alpha: .4 + tone * .6, delay: reduced ? 0 : Math.random() * .4, phase: Math.random() * Math.PI * 2 });
       }
+      const sprites = new Map<string, HTMLCanvasElement>();
+      for (const glyph of glyphs.slice(1)) {
+        const sprite = document.createElement('canvas'); sprite.width = sprite.height = 24;
+        const pen = sprite.getContext('2d');
+        if (pen) { pen.font = `${fontSize * 2}px monospace`; pen.textAlign = 'center'; pen.textBaseline = 'middle'; pen.fillStyle = 'rgb(100,255,218)'; pen.fillText(glyph, 12, 12); }
+        sprites.set(glyph, sprite);
+      }
       setReady(true);
       let elapsed = 0, last = 0;
       const draw = (time: number) => {
@@ -83,11 +91,7 @@ export function ParticlePortrait() {
         last = time;
         if (!visible || (pausedRef.current && elapsed > 4)) return;
         elapsed = reduced ? 10 : elapsed + step;
-        mouse.x += (mouse.targetX - mouse.x) * .15;
-        mouse.y += (mouse.targetY - mouse.y) * .15;
         ctx.clearRect(0, 0, width, height);
-        ctx.font = `${fontSize}px monospace`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         for (const dot of dots) {
           const age = elapsed - dot.delay;
           if (age < 0) continue;
@@ -98,7 +102,7 @@ export function ParticlePortrait() {
           else {
             if (mouse.active) {
               const dx = dot.x - mouse.x, dy = dot.y - mouse.y, distance = Math.hypot(dx, dy), reach = width * .2;
-              if (distance > 0 && distance < reach) { const force = (1 - distance / reach) * 4; dot.vx += dx / distance * force; dot.vy += dy / distance * force; }
+              if (distance > 0 && distance < reach) { const force = (1 - distance / reach) * 7; dot.vx += dx / distance * force; dot.vy += dy / distance * force; }
             }
             dot.vx += (dot.homeX - dot.x) * (.01 + ease * .08);
             dot.vy += (dot.homeY - dot.y) * (.01 + ease * .08);
@@ -111,8 +115,9 @@ export function ParticlePortrait() {
             dot.vx *= alive ? .92 : .85; dot.vy *= alive ? .92 : .85;
             dot.x += dot.vx; dot.y += dot.vy;
           }
-          ctx.fillStyle = `rgba(100,255,218,${Math.max(0, dot.alpha * fade + shimmer)})`;
-          ctx.fillText(dot.glyph, dot.x, dot.y);
+          ctx.globalAlpha = Math.min(1, Math.max(0, dot.alpha * fade + shimmer));
+          const sprite = sprites.get(dot.glyph);
+          if (sprite) ctx.drawImage(sprite, dot.x - 6, dot.y - 6, 12, 12);
         }
       };
       frame = requestAnimationFrame(draw);
