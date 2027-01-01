@@ -9,7 +9,7 @@ const links = [
 export function Footer() {
   return <footer className="section-shell site-footer">
     <p className="footer-comment">{'// obrigado por veres o meu código em acção'}</p>
-    <p className="footer-tag"><i>&lt;</i>Nério Manuel <i>/&gt;</i><b aria-hidden="true"/></p>
+    <p className="footer-tag"><i>&lt;</i><span>Nério Manuel</span><i>/&gt;</i></p>
     <p className="footer-code" aria-hidden="true"><em>const</em> dev = {'{'} foco: <span>'Frontend'</span>, local: <span>'Luanda'</span> {'}'};</p>
     <div className="footer-bottom">
       <p>© {new Date().getFullYear()} Nério Manuel</p>

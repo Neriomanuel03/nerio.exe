@@ -17,4 +17,4 @@ Comandos adicionais: npm test (testes) e npm run build (compilar).
 
 ## Formulário de contacto
 
-Usa o FormSubmit (formsubmit.co). Depois de publicar o site, envia uma mensagem de teste, abre o email "Activate Form" que chega a neriomanuel03@outlook.com (vê também o spam) e clica no botão. Sem isso as mensagens não são entregues.
+Usa o Web3Forms. Em https://web3forms.com pede uma "Access Key" com o email neriomanuel03@outlook.com, copia a chave que receberes e cola-a em ACCESS_KEY, no ficheiro src/components/contact.tsx.

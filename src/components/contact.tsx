@@ -2,6 +2,8 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowUpRight, Check, Copy, Github, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 
 const EMAIL = 'neriomanuel03@outlook.com';
+// cola aqui a chave que o Web3Forms envia para o teu email (https://web3forms.com)
+const ACCESS_KEY = '690b2f96-9371-4901-8386-b20d7e72ba0d';
 
 export function Contact({ title }: { title: ReactNode }) {
   const [copied, setCopied] = useState(false);
@@ -9,22 +11,20 @@ export function Contact({ title }: { title: ReactNode }) {
     try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { setCopied(false); }
   };
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  // envia pelo FormSubmit, sem servidor próprio. O primeiro envio em cada domínio
-  // pede activação: chega um email a EMAIL com o botão "Activate Form".
+  // envia pelo Web3Forms, sem servidor próprio
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    data.set('_subject', `Contacto do portfólio: ${data.get('name')}`);
-    data.set('_captcha', 'false');
+    data.set('access_key', ACCESS_KEY);
+    data.set('subject', `Contacto do portfólio: ${data.get('name')}`);
     setStatus('sending');
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: AbortSignal.timeout(15000),
       });
       const result = await response.json();
-      // o FormSubmit pode responder 200 com success "false", por isso confirmamos o campo
-      if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+      if (!response.ok || result.success !== true) throw new Error(result.message);
       form.reset();
       setStatus('sent');
     } catch (error) {
@@ -52,7 +52,7 @@ export function Contact({ title }: { title: ReactNode }) {
         <label>O teu email<input type="email" name="email" required autoComplete="email" placeholder="Para onde te respondo?"/></label>
         <label>A tua mensagem<textarea name="message" required rows={7} placeholder="Fala-me da tua ideia…"/></label>
         {/* campo escondido contra spam */}
-        <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden/>
+        <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden/>
         <button type="submit" className="button-primary" disabled={status === 'sending'}>{status === 'sending' ? 'A enviar…' : 'Enviar mensagem'} <Send size={16}/></button>
         <div className={`form-status ${status}`} role="status">
           {status === 'sent' && 'Mensagem enviada. Obrigado, respondo assim que puder.'}

@@ -1,12 +1,13 @@
+import { CvViewer } from '@/components/cv-viewer';
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, ArrowRight, Github, Mail, MapPin, Code2, Menu, X, GraduationCap } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Mail, MapPin, Code2, Menu, X, GraduationCap } from 'lucide-react';
 import { ParticlePortrait } from '@/components/particle-portrait';
 import { Magnetic } from '@/components/magnetic';
 import { Footer } from '@/components/footer';
 import { Contact } from '@/components/contact';
 import { TechStack } from '@/components/tech-stack';
-import { TextReveal } from '@/components/text-reveal';
+import { Worldclick } from '@/components/worldclick';
 import { Spotlight } from '@/components/spotlight';
 import { EncryptedName } from '@/components/encrypted-name';
 import proagua from '@/assets/proagua-preview.png.asset.json';
@@ -70,7 +71,7 @@ function Portfolio() {
           <div className="developer-role"><span className="role-line"/> Júnior Developer</div>
           <h2>Transformo ideias em<br/><span>experiências digitais.</span></h2>
           <p className="hero-description">Crio aplicações web responsivas e fáceis de usar.</p>
-          <div className="hero-actions"><Magnetic><a className="button-primary" href="#projectos">Ver projectos <ArrowUpRight size={18}/></a></Magnetic><a className="button-secondary" href="#contacto">Contactar-me <ArrowRight size={17}/></a></div>
+          <div className="hero-actions"><Magnetic><a className="button-primary" href="#projectos">Ver projectos <ArrowUpRight size={18}/></a></Magnetic><CvViewer/></div>
           <div className="hero-social"><a href="https://github.com/Neriomanuel03" target="_blank" rel="noreferrer" aria-label="GitHub de Nério Manuel"><Github size={19}/></a><a href="mailto:neriomanuel03@outlook.com" aria-label="Enviar email"><Mail size={19}/></a><span className="social-divider"/><span><MapPin size={12}/> Angola, Luanda</span></div>
         </div>
         <ParticlePortrait/>
@@ -79,7 +80,7 @@ function Portfolio() {
       <section id="sobre" className="section-shell content-section about-section"><SectionTitle number="01" title="SOBRE MIM"/><div className="about-grid"><div className="reveal"><h2>Um pouco sobre mim<span className="text-primary">.</span></h2><p className="large-copy">Comecei pela curiosidade &<br/>Fiquei pelo gosto de construir.</p><div className="education"><GraduationCap size={22}/><div><strong>Engenharia Informática</strong><span>Universidade Lusíada de Angola</span></div></div></div><div className="about-copy reveal">  <p>A minha jornada começou com a formação em Informática e levou-me ao desenvolvimento web, onde encontrei no Frontend a área de que mais gosto.</p><p>Actualmente, estou focado no <em>desenvolvimento Frontend</em>, trabalhando com tecnologias modernas para construir aplicações web responsivas, intuitivas e funcionais.</p> <p>Tenho desenvolvido projectos como Nzila, Pro Água e Equilibra, explorando diferentes áreas do desenvolvimento web, desde a criação de interfaces até à integração com bases de dados.</p></div></div></section>
       <section id="tecnologias" className="section-shell content-section"><SectionTitle number="02" title="TECNOLOGIAS"/><h2 className="section-heading reveal">As ferramentas por trás<br/>das minhas ideias<span className="text-primary">.</span></h2><p className="section-description reveal">Tecnologias que utilizo nos meus projectos.</p><TechStack groups={techGroups} projects={projects}/></section>
       <section id="projectos" className="section-shell content-section"><SectionTitle number="03" title="PROJECTOS"/><div className="projects-heading reveal"><h2 className="section-heading">Projectos<span className="text-primary">.</span></h2><span>SELECÇÃO DE TRABALHOS / 2026</span></div><p className="section-description reveal">Alguns projectos que desenvolvi.</p><div className="projects-list">{projects.map(project => <article key={project.number} className="project reveal"><div className="project-image"><img src={project.image} alt={`Página inicial do projecto ${project.name}`} loading="lazy"/><span className="project-number">{project.number} /</span></div><div className="project-info"><div className="eyebrow">PROJECTO {project.number}</div><h3>{project.name}</h3><h4>{project.subtitle}</h4><p>{project.description}</p><div className="stack-tags">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>{project.url ? <a href={project.url} target="_blank" rel="noreferrer" className="project-link">Explorar projecto <ArrowUpRight size={18}/></a> : <span className="project-unavailable">Sem ligação pública</span>}</div></article>)}</div></section>
-      <TextReveal title={<SectionTitle number="04" title="A MINHA VISÃO"/>}/>
+      <Worldclick title={<SectionTitle number="04" title="A MINHA EMPRESA"/>}/>
       <Contact title={<SectionTitle number="05" title="CONTACTO"/>}/>
     </main><Footer/>
   </div>;
